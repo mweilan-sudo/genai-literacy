@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GenAI Literacy Activity: Prompt Repair Lab</title>
+  <style>
+    :root {
+      --asu-maroon: #8c1d40;
+      --asu-gold: #ffc627;
+      --asu-white: #ffffff;
+      --asu-gray-1: #191919;
+      --asu-gray-2: #484848;
+      --asu-gray-5: #d0d0d0;
+      --asu-gray-6: #e8e8e8;
+      --asu-gray-7: #fafafa;
+      --asu-green-dark: #4f7f14;
+      --asu-orange-dark: #a94b00;
+      --page-bg: var(--asu-gray-7);
+      --surface-bg: var(--asu-white);
+      --text: var(--asu-gray-1);
+      --muted-text: var(--asu-gray-2);
+      --border: var(--asu-gray-5);
+      --focus-ring: var(--asu-gold);
+      --focus-ring-offset: var(--asu-maroon);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: light;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.5;
+    }
+
+    body {
+      margin: 0;
+      background: var(--page-bg);
+      color: var(--text);
+    }
+
+    button {
+      font: inherit;
+    }
+
+    button {
+      min-height: 44px;
+      border: 2px solid var(--asu-maroon);
+      border-radius: 6px;
+      padding: 0.7rem 1rem;
+      background: var(--asu-maroon);
+      color: var(--asu-white);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #6f1733;
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.72;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 3px;
+      box-shadow: 0 0 0 5px var(--focus-ring-offset);
+    }
+
+    .shell {
+      min-height: 100vh;
+    }
+
+    .banner {
+      border-bottom: 4px solid var(--asu-gold);
+      background: var(--asu-maroon);
+      color: var(--asu-white);
+    }
+
+    .banner__inner,
+    .main {
+      width: min(1120px, calc(100% - 2rem));
+      margin-inline: auto;
+    }
+
+    .banner__inner {
+      padding: 1rem 0;
+    }
+
+    .kicker {
+      margin: 0 0 0.35rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    h1 {
+      max-width: 18ch;
+      margin: 0;
+      font-size: clamp(1.8rem, 5vw, 3.2rem);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .banner p {
+      max-width: 72ch;
+      margin: 0.85rem 0 0;
+      font-size: 1.05rem;
+    }
+
+    .main {
+      padding: 1.25rem 0 2.5rem;
+    }
+
+    .panel,
+    .lab-card,
+    .result-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-bg);
+    }
+
+    .panel {
+      padding: 1rem;
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(18rem, 0.85fr);
+      gap: 1rem;
+      align-items: stretch;
+    }
+
+    .instructions {
+      border-left: 6px solid var(--asu-gold);
+      background: #fff8dc;
+      color: var(--asu-gray-1);
+    }
+
+    .instructions h2,
+    .progress-card h2,
+    .lab-card h2,
+    .result-card h2 {
+      margin-top: 0;
+      font-size: 1.25rem;
+      line-height: 1.25;
+    }
+
+    .instructions p,
+    .progress-card p {
+      margin-bottom: 0;
+    }
+
+    .progress-card {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .progress-meter {
+      display: block;
+      width: 100%;
+      height: 1.25rem;
+      overflow: hidden;
+      border: 1px solid var(--asu-gray-2);
+      border-radius: 999px;
+      background: var(--asu-white);
+    }
+
+    .progress-meter__bar {
+      display: block;
+      width: 0%;
+      height: 100%;
+      background: var(--asu-gold);
+      transition: width 160ms ease-out;
+    }
+
+    .status-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--muted-text);
+      font-weight: 700;
+    }
+
+    .lab-card {
+      margin-top: 1rem;
+      padding: 1rem;
+    }
+
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .prompt-box {
+      border: 2px solid var(--asu-gray-5);
+      border-left: 6px solid var(--asu-maroon);
+      border-radius: 8px;
+      background: var(--asu-gray-7);
+      padding: 1rem;
+    }
+
+    .prompt-box h3,
+    .repair-panel h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.05rem;
+      line-height: 1.25;
+    }
+
+    .badge {
+      display: inline-block;
+      border: 2px solid var(--asu-maroon);
+      border-radius: 999px;
+      padding: 0.2rem 0.6rem;
+      background: var(--asu-white);
+      color: var(--asu-maroon);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .situation {
+      margin: 0.75rem 0;
+      font-weight: 700;
+    }
+
+    .weak-prompt {
+      margin: 0.75rem 0 0;
+      border: 1px solid var(--asu-gray-5);
+      border-radius: 6px;
+      background: var(--asu-white);
+      padding: 0.8rem;
+      color: var(--asu-gray-1);
+    }
+
+    .weak-prompt blockquote {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .repair-panel {
+      min-width: 0;
+    }
+
+    .task-text {
+      margin: 0 0 0.75rem;
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    .choice-group {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .choice-option {
+      min-height: 4.5rem;
+      width: 100%;
+      border-color: var(--asu-gray-2);
+      background: var(--asu-white);
+      color: var(--text);
+      text-align: left;
+    }
+
+    .choice-option:hover {
+      border-color: var(--asu-maroon);
+      background: #fff8dc;
+      color: var(--text);
+    }
+
+    .choice-option[aria-pressed="true"] {
+      border-color: var(--asu-maroon);
+      box-shadow: inset 0 0 0 3px var(--asu-gold);
+    }
+
+    .choice-title {
+      display: block;
+      font-size: 1rem;
+    }
+
+    .choice-detail {
+      display: block;
+      margin-top: 0.25rem;
+      color: var(--muted-text);
+      font-size: 0.92rem;
+      font-weight: 400;
+    }
+
+    .feedback {
+      min-height: 4.5rem;
+      margin-top: 1rem;
+      border-left: 6px solid var(--asu-maroon);
+      background: var(--asu-gray-7);
+      padding: 1rem;
+    }
+
+    .feedback:empty {
+      display: none;
+    }
+
+    .feedback strong {
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .feedback.correct {
+      border-left-color: var(--asu-green-dark);
+    }
+
+    .feedback.incorrect {
+      border-left-color: var(--asu-orange-dark);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      margin-top: 1rem;
+    }
+
+    .secondary {
+      border-color: var(--asu-gold);
+      background: var(--asu-gold);
+      color: var(--asu-gray-1);
+    }
+
+    .secondary:hover {
+      background: #e8b31f;
+      color: var(--asu-gray-1);
+    }
+
+    .try-note {
+      flex-basis: 100%;
+      margin: 0;
+      color: var(--muted-text);
+      font-size: 0.95rem;
+    }
+
+    .result-card {
+      display: none;
+      margin-top: 1rem;
+      padding: 1rem;
+    }
+
+    .result-card.is-visible {
+      display: block;
+    }
+
+    .result-list {
+      padding-left: 1.25rem;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 820px) {
+      .intro-grid,
+      .lab-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .choice-option {
+        min-height: 4.75rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="banner">
+      <div class="banner__inner">
+        <p class="kicker">GenAI Literacy Practice</p>
+        <h1>Prompt Repair Lab</h1>
+        <p>Inspect weak prompts, decide what would improve them, and practice making AI requests clearer without making them needlessly long.</p>
+      </div>
+    </header>
+
+    <main class="main">
+      <div class="intro-grid" aria-label="Activity overview">
+        <section class="panel instructions" aria-labelledby="instructions-heading">
+          <h2 id="instructions-heading">How to Repair a Prompt</h2>
+          <p>A stronger prompt makes the request clear enough to evaluate. As you decide, look for the task, audience, background, boundaries, desired format, and what a useful answer should include.</p>
+        </section>
+
+        <section class="panel progress-card" aria-labelledby="progress-heading">
+          <h2 id="progress-heading">Your Progress</h2>
+          <div class="status-row">
+            <span id="progressText">Round 1 of 6</span>
+            <span id="scoreText">0 points</span>
+          </div>
+          <span class="progress-meter" role="progressbar" aria-label="Activity progress" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0">
+            <span class="progress-meter__bar" id="progressBar"></span>
+          </span>
+          <p>Select every repair decision that applies. Feedback appears after you check your choices.</p>
+        </section>
+      </div>
+
+      <section class="lab-card" aria-labelledby="round-heading">
+        <h2 id="round-heading">Prompt Repair Round</h2>
+        <div class="lab-grid">
+          <section class="prompt-box" aria-labelledby="case-heading">
+            <p class="badge" id="roundType">What is missing?</p>
+            <h3 id="case-heading">Situation</h3>
+            <p class="situation" id="situationText"></p>
+            <h3>Weak prompt</h3>
+            <div class="weak-prompt">
+              <blockquote id="weakPrompt"></blockquote>
+            </div>
+          </section>
+
+          <section class="repair-panel" aria-labelledby="task-heading">
+            <h3 id="task-heading">Repair decision</h3>
+            <p class="task-text" id="taskText"></p>
+            <fieldset>
+              <legend class="sr-only">Select all prompt repair answers that apply</legend>
+              <div class="choice-group" id="choiceGroup"></div>
+            </fieldset>
+          </section>
+        </div>
+
+        <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+
+        <div class="actions">
+          <button type="button" id="checkButton">Check my choices</button>
+          <button type="button" id="nextButton" disabled>Next round</button>
+          <button type="button" id="tryAgainButton" class="secondary" disabled>Try Again</button>
+          <p class="try-note">If you use Try Again, stay on this round and earn half credit when you get it correct.</p>
+        </div>
+      </section>
+
+      <section class="result-card" id="resultCard" aria-labelledby="result-heading" tabindex="-1">
+        <h2 id="result-heading">Activity Complete</h2>
+        <p id="resultSummary"></p>
+        <ul class="result-list">
+          <li>Strong prompts give the AI enough context to produce useful output.</li>
+          <li>Better prompts include boundaries such as tone, length, source use, privacy, or honesty when they matter.</li>
+          <li>Prompting is iterative: evaluating and revising a weak prompt is part of responsible AI use.</li>
+        </ul>
+        <button type="button" id="reviewButton">Review from the beginning</button>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const rounds = [
+      {
+        type: "Select the repairs",
+        situation: "A learner needs to email a supervisor asking for a schedule change.",
+        weakPrompt: "Write an email asking to change my schedule.",
+        task: "Which repairs would make this prompt stronger? Select all that apply.",
+        choices: [
+          { id: "reason", title: "Add the reason for the schedule change.", detail: "Explain what is prompting the schedule request." },
+          { id: "dates", title: "Include the dates or times involved.", detail: "Name the schedule details or dates involved." },
+          { id: "tone", title: "Specify a professional and respectful tone.", detail: "Tell AI how the email should sound." },
+          { id: "personal-data", title: "Add private personal details that are not needed.", detail: "Include extra personal details to explain the situation." }
+        ],
+        answers: ["reason", "dates", "tone"],
+        feedback: "The prompt needs enough context to draft a useful message: why the change is needed, what dates or times are involved, and what tone to use. It should not include private details that are not needed for the task."
+      },
+      {
+        type: "Select the repairs",
+        situation: "A learner is confused about correlation and causation and wants a study explanation.",
+        weakPrompt: "Explain this topic.",
+        task: "Which repairs would make this study prompt stronger? Select all that apply.",
+        choices: [
+          { id: "topic", title: "Name the exact concept: correlation and causation.", detail: "Tell AI the specific idea to explain." },
+          { id: "audience", title: "Say it is for a first-year college student.", detail: "Tell AI the learner level for the explanation." },
+          { id: "examples", title: "Ask for two everyday examples and one common mistake.", detail: "Request examples plus a mistake students often make." },
+          { id: "everything", title: "Ask for everything anyone should know about statistics.", detail: "Request a broad overview of the full subject area." }
+        ],
+        answers: ["topic", "audience", "examples"],
+        feedback: "A useful study prompt names the concept, sets the learner level, and asks for examples or misconceptions. Asking for everything about statistics would likely produce an overwhelming response."
+      },
+      {
+        type: "Select the repairs",
+        situation: "A learner is writing a paper and wants help finding scholarly sources.",
+        weakPrompt: "Give me five sources for my paper and format them in APA.",
+        task: "Which repairs would make this source-use prompt safer? Select all that apply.",
+        choices: [
+          { id: "search-terms", title: "Ask for search terms or topic angles instead of finished citations.", detail: "Use AI to generate search language or research angles." },
+          { id: "verify", title: "Add a reminder to verify sources in a library database.", detail: "Include a step for checking sources before citing them." },
+          { id: "claims", title: "Ask what kinds of evidence would support the paper's claim.", detail: "Generate evidence types to look for during research." },
+          { id: "paste", title: "Paste the AI-generated citations directly into the paper.", detail: "Use the AI-provided citations in the assignment." }
+        ],
+        answers: ["search-terms", "verify", "claims"],
+        feedback: "A safer prompt uses AI to generate search strategies, source angles, and evidence questions. The learner still needs to verify actual sources before citing them."
+      },
+      {
+        type: "Select the repairs",
+        situation: "A learner wants to prepare for an interview for an entry-level customer service role.",
+        weakPrompt: "Tell me what to say in my interview.",
+        task: "Which repairs keep AI in a support role? Select all that apply.",
+        choices: [
+          { id: "practice-role", title: "Ask AI to act as an interview practice partner.", detail: "Use AI to run a practice interview." },
+          { id: "feedback", title: "Ask for feedback on clarity, specificity, and professionalism.", detail: "Request feedback on the learner's practice answers." },
+          { id: "honesty", title: "Add a boundary: do not invent experience for me.", detail: "Set a limit on what AI should and should not include." },
+          { id: "script", title: "Ask AI to write perfect answers to memorize.", detail: "Request polished answers for the learner to memorize." }
+        ],
+        answers: ["practice-role", "feedback", "honesty"],
+        feedback: "A better interview prompt makes AI a practice partner, asks for useful feedback, and keeps the learner's real experience at the center. Memorizing invented or generic answers is not the goal."
+      },
+      {
+        type: "Select the repairs",
+        situation: "A learner wants help summarizing a long article before deciding which sections to read closely.",
+        weakPrompt: "Summarize this.",
+        task: "Which repairs would make this summary prompt more useful? Select all that apply.",
+        choices: [
+          { id: "format", title: "Ask for a specific format, such as key claims and questions for class.", detail: "Specify the structure the summary should follow." },
+          { id: "use", title: "Explain how the summary will be used.", detail: "Tell AI why the summary is needed." },
+          { id: "verify", title: "Plan to check important details against the article.", detail: "Include a step for comparing the summary with the original article." },
+          { id: "replace", title: "Ask AI to replace reading entirely.", detail: "Use the AI summary instead of reading the article." }
+        ],
+        answers: ["format", "use", "verify"],
+        feedback: "A stronger summary prompt explains the desired format and use. It also keeps verification in the workflow so the learner can check important details against the original article."
+      },
+      {
+        type: "Select the repairs",
+        situation: "A learner is comparing two internship offers and wants help thinking through the decision.",
+        weakPrompt: "Which internship should I choose?",
+        task: "Which repairs preserve the learner's judgment? Select all that apply.",
+        choices: [
+          { id: "no-choice", title: "Tell AI not to choose for the learner.", detail: "Set a boundary for the AI's role in the decision." },
+          { id: "compare-factors", title: "Ask for a comparison table with factors like learning, schedule, commute, pay, support, and goals.", detail: "Organize the offers across factors the learner can review." },
+          { id: "questions", title: "Ask for questions the learner should answer before deciding.", detail: "Generate questions the learner can use to think through the choice." },
+          { id: "choose", title: "Ask AI to choose the internship.", detail: "Request a final internship choice from AI." }
+        ],
+        answers: ["no-choice", "compare-factors", "questions"],
+        feedback: "A stronger prompt asks AI to organize the comparison and generate useful questions, but not to make the decision. The learner still decides based on priorities and verified offer details."
+      }
+    ];
+
+    let currentIndex = 0;
+    let score = 0;
+    let answered = false;
+    let retryUsedForCurrent = false;
+
+    const roundType = document.querySelector("#roundType");
+    const situationText = document.querySelector("#situationText");
+    const weakPrompt = document.querySelector("#weakPrompt");
+    const taskText = document.querySelector("#taskText");
+    const choiceGroup = document.querySelector("#choiceGroup");
+    const feedback = document.querySelector("#feedback");
+    const checkButton = document.querySelector("#checkButton");
+    const nextButton = document.querySelector("#nextButton");
+    const tryAgainButton = document.querySelector("#tryAgainButton");
+    const reviewButton = document.querySelector("#reviewButton");
+    const progressText = document.querySelector("#progressText");
+    const scoreText = document.querySelector("#scoreText");
+    const progress = document.querySelector(".progress-meter");
+    const progressBar = document.querySelector("#progressBar");
+    const labCard = document.querySelector(".lab-card");
+    const resultCard = document.querySelector("#resultCard");
+    const resultSummary = document.querySelector("#resultSummary");
+
+    function formatScore(value) {
+      return value.toFixed(1).replace(/\.0$/, "");
+    }
+
+    function updateProgress() {
+      const completed = Math.min(currentIndex, rounds.length);
+      const percent = (completed / rounds.length) * 100;
+      progressText.textContent = currentIndex < rounds.length
+        ? `Round ${currentIndex + 1} of ${rounds.length}`
+        : `Completed ${rounds.length} rounds`;
+      scoreText.textContent = `${formatScore(score)} points`;
+      progress.setAttribute("aria-valuenow", String(completed));
+      progressBar.style.width = `${percent}%`;
+    }
+
+    function selectedChoices() {
+      return Array.from(choiceGroup.querySelectorAll(".choice-option[aria-pressed='true']")).map((button) => button.dataset.choice).sort();
+    }
+
+    function expectedChoices(round) {
+      return [...round.answers].sort();
+    }
+
+    function sameSelection(a, b) {
+      return a.length === b.length && a.every((value, index) => value === b[index]);
+    }
+
+    function renderChoices(round) {
+      choiceGroup.innerHTML = "";
+      round.choices.forEach((choice) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "choice-option";
+        button.dataset.choice = choice.id;
+        button.setAttribute("aria-pressed", "false");
+        button.innerHTML = `<span class="choice-title">${choice.title}</span><span class="choice-detail">${choice.detail}</span>`;
+        button.addEventListener("click", () => toggleChoice(button));
+        choiceGroup.appendChild(button);
+      });
+    }
+
+    function toggleChoice(button) {
+      if (answered) return;
+      const pressed = button.getAttribute("aria-pressed") === "true";
+      button.setAttribute("aria-pressed", String(!pressed));
+    }
+
+    function loadRound() {
+      const round = rounds[currentIndex];
+      answered = false;
+      retryUsedForCurrent = false;
+      roundType.textContent = round.type;
+      situationText.textContent = round.situation;
+      weakPrompt.textContent = round.weakPrompt;
+      taskText.textContent = round.task;
+      feedback.textContent = "";
+      feedback.className = "feedback";
+      checkButton.disabled = false;
+      nextButton.disabled = true;
+      nextButton.textContent = currentIndex === rounds.length - 1 ? "Finish activity" : "Next round";
+      tryAgainButton.disabled = true;
+      renderChoices(round);
+      resultCard.classList.remove("is-visible");
+      updateProgress();
+    }
+
+    function checkChoices() {
+      if (answered) return;
+      const selected = selectedChoices();
+      if (selected.length === 0) {
+        feedback.className = "feedback incorrect";
+        feedback.innerHTML = "<strong>Select at least one repair.</strong> This prompt may need more than one improvement.";
+        return;
+      }
+      answered = true;
+      const round = rounds[currentIndex];
+      const isCorrect = sameSelection(selected, expectedChoices(round));
+      if (isCorrect) score += retryUsedForCurrent ? 0.5 : 1;
+      Array.from(choiceGroup.querySelectorAll(".choice-option")).forEach((item) => {
+        item.disabled = true;
+      });
+      checkButton.disabled = true;
+      feedback.classList.add(isCorrect ? "correct" : "incorrect");
+      feedback.innerHTML = isCorrect
+        ? `<strong>Correct.</strong>${round.feedback}${retryUsedForCurrent ? " You earned half credit for this round after using Try Again." : " You earned full credit for this round."}`
+        : `<strong>Not quite.</strong>${round.feedback} Use Try Again to adjust your selections and answer for half credit.`;
+      nextButton.disabled = !isCorrect;
+      tryAgainButton.disabled = isCorrect;
+      updateProgress();
+      if (isCorrect) {
+        nextButton.focus();
+      } else {
+        tryAgainButton.focus();
+      }
+    }
+
+    function tryAgain() {
+      if (!answered || currentIndex >= rounds.length) return;
+      retryUsedForCurrent = true;
+      answered = false;
+      feedback.textContent = "";
+      feedback.className = "feedback";
+      nextButton.disabled = true;
+      tryAgainButton.disabled = true;
+      checkButton.disabled = false;
+      Array.from(choiceGroup.querySelectorAll(".choice-option")).forEach((button) => {
+        button.disabled = false;
+        button.setAttribute("aria-pressed", "false");
+      });
+      const firstChoice = choiceGroup.querySelector(".choice-option");
+      if (firstChoice) firstChoice.focus();
+    }
+
+    function showResults() {
+      currentIndex = rounds.length;
+      updateProgress();
+      labCard.style.display = "none";
+      const percent = Math.round((score / rounds.length) * 100);
+      resultSummary.textContent = `You earned ${formatScore(score)} of ${rounds.length} possible points (${percent}%). Completion is based on finishing the activity. Rounds completed after Try Again are worth half credit.`;
+      resultCard.classList.add("is-visible");
+      progressBar.style.width = "100%";
+      resultCard.focus();
+    }
+
+    function reviewFromBeginning() {
+      currentIndex = 0;
+      score = 0;
+      answered = false;
+      retryUsedForCurrent = false;
+      labCard.style.display = "";
+      loadRound();
+    }
+
+    nextButton.addEventListener("click", () => {
+      if (currentIndex >= rounds.length - 1) {
+        showResults();
+        return;
+      }
+      currentIndex += 1;
+      loadRound();
+    });
+
+    checkButton.addEventListener("click", checkChoices);
+    tryAgainButton.addEventListener("click", tryAgain);
+    reviewButton.addEventListener("click", reviewFromBeginning);
+
+    loadRound();
+  </script>
+</body>
+</html>
