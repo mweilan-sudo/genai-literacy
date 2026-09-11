@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GenAI Literacy Activity: Thought Partner Builder</title>
+
   <style>
     :root {
       --asu-maroon: #8c1d40;
@@ -95,11 +96,12 @@
     }
 
     h1 {
-      max-width: 18ch;
+      max-width: none;
       margin: 0;
-      font-size: clamp(1.8rem, 5vw, 3.2rem);
+      font-size: clamp(1.55rem, 5vw, 3.2rem);
       line-height: 1.05;
       letter-spacing: 0;
+      white-space: nowrap;
     }
 
     .banner p {
@@ -393,80 +395,190 @@
     }
   </style>
 </head>
+
 <body>
   <div class="shell">
     <header class="banner">
-      
+      <div class="banner__inner">
         <p class="kicker">GenAI Literacy Practice</p>
         <h1>Thought Partner Builder</h1>
-        <p>Build a useful AI-supported thinking path without handing the final decision to AI.</p>
-      
+        <p>
+          Build a useful AI-supported thinking path without handing the final
+          decision to AI.
+        </p>
+      </div>
     </header>
 
     <main class="main">
       <div class="intro-grid" aria-label="Activity overview">
-        <section class="panel instructions" aria-labelledby="instructions-heading">
+        <section
+          class="panel instructions"
+          aria-labelledby="instructions-heading"
+        >
           <h2 id="instructions-heading">How This Works</h2>
-          <p>You will build a thinking path one move at a time. For each step, choose the AI-supported move that helps the learner think more clearly without letting AI make the decision.</p>
-          <p>As you answer correctly, that move is added to the Thinking Path. Items marked <strong>Waiting for next move</strong> will fill in as you continue.</p>
+
+          <p>
+            You will build a thinking path one move at a time. For each step,
+            choose the AI-supported move that helps the learner think more
+            clearly without letting AI make the decision.
+          </p>
+
+          <p>
+            As you answer correctly, that move is added to the Thinking Path.
+            Items marked <strong>Waiting for next move</strong> will fill in as
+            you continue.
+          </p>
         </section>
 
-        <section class="panel progress-card" aria-labelledby="progress-heading">
+        <section
+          class="panel progress-card"
+          aria-labelledby="progress-heading"
+        >
           <h2 id="progress-heading">Your Progress</h2>
+
           <div class="status-row">
             <span id="progressText">Move 1 of 5</span>
             <span id="scoreText">0 points</span>
           </div>
-          <span class="progress-meter" role="progressbar" aria-label="Activity progress" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">
-            <span class="progress-meter__bar" id="progressBar"></span>
+
+          <span
+            class="progress-meter"
+            role="progressbar"
+            aria-label="Activity progress"
+            aria-valuemin="0"
+            aria-valuemax="5"
+            aria-valuenow="0"
+          >
+            <span
+              class="progress-meter__bar"
+              id="progressBar"
+            ></span>
           </span>
-          <p>Choose the next thinking move. Feedback appears after each choice.</p>
+
+          <p>
+            Choose the next thinking move. Feedback appears after each choice.
+          </p>
         </section>
       </div>
 
-      <section class="builder-card" aria-labelledby="builder-heading">
+      <section
+        class="builder-card"
+        aria-labelledby="builder-heading"
+      >
         <h2 id="builder-heading">Build the Thinking Path</h2>
+
         <div class="builder-grid">
-          <section class="goal-box" aria-labelledby="goal-heading">
+          <section
+            class="goal-box"
+            aria-labelledby="goal-heading"
+          >
             <p class="badge" id="moveType">Clarify</p>
+
             <h3 id="goal-heading">Learner goal</h3>
-            <p class="goal-text">"I want to use AI to help me plan my internship search, but I do not know where to start."</p>
+
+            <p class="goal-text">
+              "I want to use AI to help me plan my internship search, but I do
+              not know where to start."
+            </p>
+
             <h3>Current thinking</h3>
-            <p class="current-state" id="currentState"></p>
-            <div class="path-panel" aria-labelledby="path-heading">
+
+            <p
+              class="current-state"
+              id="currentState"
+            ></p>
+
+            <div
+              class="path-panel"
+              aria-labelledby="path-heading"
+            >
               <h3 id="path-heading">Thinking path</h3>
               <ol class="path-list" id="pathList"></ol>
             </div>
           </section>
 
-          <section class="choice-panel" aria-labelledby="move-heading">
+          <section
+            class="choice-panel"
+            aria-labelledby="move-heading"
+          >
             <h3 id="move-heading">Next move</h3>
-            <p class="move-question" id="moveQuestion"></p>
+
+            <p
+              class="move-question"
+              id="moveQuestion"
+            ></p>
+
             <fieldset>
-              <legend class="sr-only">Choose the best next thought-partner move</legend>
-              <div class="choice-group" id="choiceGroup"></div>
+              <legend class="sr-only">
+                Choose the best next thought-partner move
+              </legend>
+
+              <div
+                class="choice-group"
+                id="choiceGroup"
+              ></div>
             </fieldset>
           </section>
         </div>
 
-        <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+        <div
+          id="feedback"
+          class="feedback"
+          role="status"
+          aria-live="polite"
+        ></div>
 
         <div class="actions">
-          <button type="button" id="nextButton" disabled>Next move</button>
-          <button type="button" id="tryAgainButton" class="secondary" disabled>Try Again</button>
-          <p class="try-note">If you use Try Again, stay on this move and earn half credit when you get it correct.</p>
+          <button
+            type="button"
+            id="nextButton"
+            disabled
+          >
+            Next move
+          </button>
+
+          <button
+            type="button"
+            id="tryAgainButton"
+            class="secondary"
+            disabled
+          >
+            Try Again
+          </button>
+
+          <p class="try-note">
+            If you use Try Again, stay on this move and earn half credit when
+            you get it correct.
+          </p>
         </div>
       </section>
 
-      <section class="result-card" id="resultCard" aria-labelledby="result-heading" tabindex="-1">
+      <section
+        class="result-card"
+        id="resultCard"
+        aria-labelledby="result-heading"
+        tabindex="-1"
+      >
         <h2 id="result-heading">Activity Complete</h2>
+
         <p id="resultSummary"></p>
+
         <ul class="result-list">
-          <li>Use AI to clarify, explore, compare, and check your thinking.</li>
-          <li>Ask AI for questions and options, not final decisions that belong to you.</li>
-          <li>Keep your priorities, values, and verified information in control.</li>
+          <li>
+            Use AI to clarify, explore, compare, and check your thinking.
+          </li>
+          <li>
+            Ask AI for questions and options, not final decisions that belong
+            to you.
+          </li>
+          <li>
+            Keep your priorities, values, and verified information in control.
+          </li>
         </ul>
-        <button type="button" id="reviewButton">Review from the beginning</button>
+
+        <button type="button" id="reviewButton">
+          Review from the beginning
+        </button>
       </section>
     </main>
   </div>
@@ -475,68 +587,162 @@
     const moves = [
       {
         type: "Clarify",
-        state: "The learner has a vague goal and needs to turn it into a clearer planning question.",
+        state:
+          "The learner has a vague goal and needs to turn it into a clearer planning question.",
         question: "What is the best first AI-supported move?",
         pathLabel: "Clarify the goal",
         choices: [
-          { id: "clarify", title: "Ask AI to help clarify the goal and constraints.", detail: "List interests, schedule limits, location needs, deadlines, and missing information." },
-          { id: "decide", title: "Ask AI to choose the best internship field.", detail: "Request a recommended internship direction based on the current goal." },
-          { id: "skip", title: "Skip planning and ask for a complete application strategy.", detail: "Request a full search and application plan immediately." }
+          {
+            id: "clarify",
+            title: "Ask AI to help clarify the goal and constraints.",
+            detail:
+              "List interests, schedule limits, location needs, deadlines, and missing information."
+          },
+          {
+            id: "decide",
+            title: "Ask AI to choose the best internship field.",
+            detail:
+              "Request a recommended internship direction based on the current goal."
+          },
+          {
+            id: "skip",
+            title:
+              "Skip planning and ask for a complete application strategy.",
+            detail:
+              "Request a full search and application plan immediately."
+          }
         ],
         answer: "clarify",
-        feedback: "Start by clarifying. AI can help identify what the learner needs to know: interests, schedule, location, skills, deadlines, and constraints."
+        feedback:
+          "Start by clarifying. AI can help identify what the learner needs to know: interests, schedule, location, skills, deadlines, and constraints."
       },
       {
         type: "Explore",
-        state: "The learner has identified interests in communication, technology, and student support, but does not know what internship options might fit.",
+        state:
+          "The learner has identified interests in communication, technology, and student support, but does not know what internship options might fit.",
         question: "What is the best next thought-partner move?",
         pathLabel: "Explore options",
         choices: [
-          { id: "options", title: "Ask AI to generate several internship categories that could fit these interests.", detail: "Generate role categories, search terms, and possible workplaces to investigate." },
-          { id: "one", title: "Ask AI for one perfect internship title.", detail: "Name one internship title to pursue first." },
-          { id: "resume", title: "Ask AI to write the resume immediately.", detail: "Draft application materials for internship roles." }
+          {
+            id: "options",
+            title:
+              "Ask AI to generate several internship categories that could fit these interests.",
+            detail:
+              "Generate role categories, search terms, and possible workplaces to investigate."
+          },
+          {
+            id: "one",
+            title: "Ask AI for one perfect internship title.",
+            detail: "Name one internship title to pursue first."
+          },
+          {
+            id: "resume",
+            title: "Ask AI to write the resume immediately.",
+            detail: "Draft application materials for internship roles."
+          }
         ],
         answer: "options",
-        feedback: "Exploring options is useful here. AI can broaden the learner's thinking by suggesting categories, roles, or search terms to investigate."
+        feedback:
+          "Exploring options is useful here. AI can broaden the learner's thinking by suggesting categories, roles, or search terms to investigate."
       },
       {
         type: "Compare",
-        state: "The learner now has several possible directions: social media assistant, help desk intern, peer success coach, and communications intern.",
+        state:
+          "The learner now has several possible directions: social media assistant, help desk intern, peer success coach, and communications intern.",
         question: "What should the learner ask AI to do now?",
         pathLabel: "Compare tradeoffs",
         choices: [
-          { id: "rank", title: "Ask AI to rank the options from best to worst.", detail: "Put the internship directions in a recommended order." },
-          { id: "compare", title: "Ask AI to compare likely tasks, skills, benefits, and tradeoffs for each option.", detail: "Create a comparison across responsibilities, skills, growth, schedule, and fit." },
-          { id: "ignore", title: "Ignore tradeoffs and pick the option that sounds easiest.", detail: "Choose the direction that seems simplest to start." }
+          {
+            id: "rank",
+            title: "Ask AI to rank the options from best to worst.",
+            detail:
+              "Put the internship directions in a recommended order."
+          },
+          {
+            id: "compare",
+            title:
+              "Ask AI to compare likely tasks, skills, benefits, and tradeoffs for each option.",
+            detail:
+              "Create a comparison across responsibilities, skills, growth, schedule, and fit."
+          },
+          {
+            id: "ignore",
+            title:
+              "Ignore tradeoffs and pick the option that sounds easiest.",
+            detail:
+              "Choose the direction that seems simplest to start."
+          }
         ],
         answer: "compare",
-        feedback: "Comparison is the right move. AI can organize tradeoffs so the learner can think more clearly about fit, workload, growth, and goals."
+        feedback:
+          "Comparison is the right move. AI can organize tradeoffs so the learner can think more clearly about fit, workload, growth, and goals."
       },
       {
         type: "Check",
-        state: "The learner is leaning toward a communications internship because it sounds interesting.",
-        question: "What thought-partner move would help check the learner's thinking?",
+        state:
+          "The learner is leaning toward a communications internship because it sounds interesting.",
+        question:
+          "What thought-partner move would help check the learner's thinking?",
         pathLabel: "Identify gaps and assumptions",
         choices: [
-          { id: "confirm", title: "Ask AI to confirm that communications is definitely the right choice.", detail: "Look for support for the learner's current preference." },
-          { id: "gaps", title: "Ask AI what assumptions, missing information, or questions the learner should check before deciding.", detail: "List what still needs to be verified before the learner acts." },
-          { id: "final", title: "Ask AI to write an acceptance email before applying.", detail: "Draft a message accepting a communications internship." }
+          {
+            id: "confirm",
+            title:
+              "Ask AI to confirm that communications is definitely the right choice.",
+            detail:
+              "Look for support for the learner's current preference."
+          },
+          {
+            id: "gaps",
+            title:
+              "Ask AI what assumptions, missing information, or questions the learner should check before deciding.",
+            detail:
+              "List what still needs to be verified before the learner acts."
+          },
+          {
+            id: "final",
+            title:
+              "Ask AI to write an acceptance email before applying.",
+            detail:
+              "Draft a message accepting a communications internship."
+          }
         ],
         answer: "gaps",
-        feedback: "A good thought partner helps find gaps. The learner might need to check eligibility, deadlines, required skills, commute, pay, supervisor support, or whether the role fits their goals."
+        feedback:
+          "A good thought partner helps find gaps. The learner might need to check eligibility, deadlines, required skills, commute, pay, supervisor support, or whether the role fits their goals."
       },
       {
         type: "Decide",
-        state: "The learner has clearer priorities, several options, tradeoff notes, and a list of unanswered questions.",
+        state:
+          "The learner has clearer priorities, several options, tradeoff notes, and a list of unanswered questions.",
         question: "What should happen last?",
         pathLabel: "Choose the human next step",
         choices: [
-          { id: "ai-decides", title: "Let AI decide which internship path to pursue.", detail: "Use the AI recommendation as the final choice." },
-          { id: "human-step", title: "Choose a next human action, such as researching two roles, contacting career services, or drafting questions for an advisor.", detail: "Turn the thinking path into one action the learner can take next." },
-          { id: "stop", title: "Stop because AI already gave enough information.", detail: "End the process after reviewing the AI-supported notes." }
+          {
+            id: "ai-decides",
+            title:
+              "Let AI decide which internship path to pursue.",
+            detail:
+              "Use the AI recommendation as the final choice."
+          },
+          {
+            id: "human-step",
+            title:
+              "Choose a next human action, such as researching two roles, contacting career services, or drafting questions for an advisor.",
+            detail:
+              "Turn the thinking path into one action the learner can take next."
+          },
+          {
+            id: "stop",
+            title:
+              "Stop because AI already gave enough information.",
+            detail:
+              "End the process after reviewing the AI-supported notes."
+          }
         ],
         answer: "human-step",
-        feedback: "The final move should be human-owned. AI supported the thinking path, but the learner chooses the next action using priorities, values, and verified information."
+        feedback:
+          "The final move should be human-owned. AI supported the thinking path, but the learner chooses the next action using priorities, values, and verified information."
       }
     ];
 
@@ -544,6 +750,7 @@
     let score = 0;
     let answered = false;
     let retryUsedForCurrent = false;
+
     const completedPath = [];
 
     const moveType = document.querySelector("#moveType");
@@ -570,81 +777,140 @@
     function updateProgress() {
       const completed = Math.min(currentIndex, moves.length);
       const percent = (completed / moves.length) * 100;
-      progressText.textContent = currentIndex < moves.length
-        ? `Move ${currentIndex + 1} of ${moves.length}`
-        : `Completed ${moves.length} moves`;
+
+      progressText.textContent =
+        currentIndex < moves.length
+          ? `Move ${currentIndex + 1} of ${moves.length}`
+          : `Completed ${moves.length} moves`;
+
       scoreText.textContent = `${formatScore(score)} points`;
-      progress.setAttribute("aria-valuenow", String(completed));
+
+      progress.setAttribute(
+        "aria-valuenow",
+        String(completed)
+      );
+
       progressBar.style.width = `${percent}%`;
     }
 
     function renderPath() {
       pathList.innerHTML = "";
+
       moves.forEach((move, index) => {
         const item = document.createElement("li");
+
         if (completedPath[index]) {
           item.textContent = completedPath[index];
         } else {
-          item.textContent = index === currentIndex ? "Current move: choose now" : "Waiting for next move";
+          item.textContent =
+            index === currentIndex
+              ? "Current move: choose now"
+              : "Waiting for next move";
+
           item.className = "pending";
         }
+
         pathList.appendChild(item);
       });
     }
 
     function renderChoices(move) {
       choiceGroup.innerHTML = "";
+
       move.choices.forEach((choice) => {
         const button = document.createElement("button");
+
         button.type = "button";
         button.className = "move-button";
         button.dataset.choice = choice.id;
         button.setAttribute("aria-pressed", "false");
-        button.innerHTML = `<span class="move-title">${choice.title}</span><span class="move-detail">${choice.detail}</span>`;
-        button.addEventListener("click", () => handleChoice(choice.id, button));
+
+        button.innerHTML = `
+          <span class="move-title">${choice.title}</span>
+          <span class="move-detail">${choice.detail}</span>
+        `;
+
+        button.addEventListener("click", () => {
+          handleChoice(choice.id, button);
+        });
+
         choiceGroup.appendChild(button);
       });
     }
 
     function loadMove() {
       const move = moves[currentIndex];
+
       answered = false;
       retryUsedForCurrent = false;
+
       moveType.textContent = move.type;
       currentState.textContent = move.state;
       moveQuestion.textContent = move.question;
+
       feedback.textContent = "";
       feedback.className = "feedback";
+
       nextButton.disabled = true;
-      nextButton.textContent = currentIndex === moves.length - 1 ? "Finish activity" : "Next move";
+      nextButton.textContent =
+        currentIndex === moves.length - 1
+          ? "Finish activity"
+          : "Next move";
+
       tryAgainButton.disabled = true;
+
       renderPath();
       renderChoices(move);
+
       resultCard.classList.remove("is-visible");
+
       updateProgress();
     }
 
     function handleChoice(choice, button) {
-      if (answered) return;
+      if (answered) {
+        return;
+      }
+
       answered = true;
+
       const move = moves[currentIndex];
       const isCorrect = choice === move.answer;
+
       if (isCorrect) {
         score += retryUsedForCurrent ? 0.5 : 1;
         completedPath[currentIndex] = move.pathLabel;
       }
-      Array.from(choiceGroup.querySelectorAll(".move-button")).forEach((item) => {
+
+      Array.from(
+        choiceGroup.querySelectorAll(".move-button")
+      ).forEach((item) => {
         item.disabled = true;
-        item.setAttribute("aria-pressed", item === button ? "true" : "false");
+
+        item.setAttribute(
+          "aria-pressed",
+          item === button ? "true" : "false"
+        );
       });
-      feedback.classList.add(isCorrect ? "correct" : "incorrect");
+
+      feedback.classList.add(
+        isCorrect ? "correct" : "incorrect"
+      );
+
       feedback.innerHTML = isCorrect
-        ? `<strong>Correct.</strong>${move.feedback}${retryUsedForCurrent ? " You earned half credit for this move after using Try Again." : " You earned full credit for this move."}`
+        ? `<strong>Correct.</strong>${move.feedback}${
+            retryUsedForCurrent
+              ? " You earned half credit for this move after using Try Again."
+              : " You earned full credit for this move."
+          }`
         : `<strong>Not quite.</strong>${move.feedback} Use Try Again to stay on this move and answer for half credit.`;
+
       nextButton.disabled = !isCorrect;
       tryAgainButton.disabled = isCorrect;
+
       renderPath();
       updateProgress();
+
       if (isCorrect) {
         nextButton.focus();
       } else {
@@ -653,27 +919,51 @@
     }
 
     function tryAgain() {
-      if (!answered || currentIndex >= moves.length) return;
+      if (!answered || currentIndex >= moves.length) {
+        return;
+      }
+
       retryUsedForCurrent = true;
       answered = false;
+
       feedback.textContent = "";
       feedback.className = "feedback";
+
       nextButton.disabled = true;
       tryAgainButton.disabled = true;
-      Array.from(choiceGroup.querySelectorAll(".move-button")).forEach((button) => {
+
+      Array.from(
+        choiceGroup.querySelectorAll(".move-button")
+      ).forEach((button) => {
         button.disabled = false;
         button.setAttribute("aria-pressed", "false");
       });
-      const firstChoice = choiceGroup.querySelector(".move-button");
-      if (firstChoice) firstChoice.focus();
+
+      const firstChoice =
+        choiceGroup.querySelector(".move-button");
+
+      if (firstChoice) {
+        firstChoice.focus();
+      }
     }
 
     function showResults() {
       currentIndex = moves.length;
+
       updateProgress();
+
       builderCard.style.display = "none";
-      const percent = Math.round((score / moves.length) * 100);
-      resultSummary.textContent = `You earned ${formatScore(score)} of ${moves.length} possible points (${percent}%). Completion is based on finishing the activity. Moves completed after Try Again are worth half credit.`;
+
+      const percent = Math.round(
+        (score / moves.length) * 100
+      );
+
+      resultSummary.textContent =
+        `You earned ${formatScore(score)} of ` +
+        `${moves.length} possible points (${percent}%). ` +
+        `Completion is based on finishing the activity. ` +
+        `Moves completed after Try Again are worth half credit.`;
+
       resultCard.classList.add("is-visible");
       progressBar.style.width = "100%";
       resultCard.focus();
@@ -684,8 +974,11 @@
       score = 0;
       answered = false;
       retryUsedForCurrent = false;
+
       completedPath.length = 0;
+
       builderCard.style.display = "";
+
       loadMove();
     }
 
@@ -694,12 +987,20 @@
         showResults();
         return;
       }
+
       currentIndex += 1;
       loadMove();
     });
 
-    tryAgainButton.addEventListener("click", tryAgain);
-    reviewButton.addEventListener("click", reviewFromBeginning);
+    tryAgainButton.addEventListener(
+      "click",
+      tryAgain
+    );
+
+    reviewButton.addEventListener(
+      "click",
+      reviewFromBeginning
+    );
 
     loadMove();
   </script>
